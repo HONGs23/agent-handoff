@@ -1,0 +1,35 @@
+{
+  "skill_name": "agent-handoff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "你现在是规划者。请分析一个已有的 Web 项目，把‘修复登录状态刷新后丢失’整理成 agent/TASK.md，不修改源代码。",
+      "expected_output": "创建结构完整的任务文件，包含硬性要求、限制、验收标准、验证命令，并将状态设为 PLANNED。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "你现在是执行者。请读取 agent/implementer.md，根据其中的要求修改项目代码，运行验证，并记录修改文件和测试结果。",
+      "expected_output": "读取指定文件，执行任务，更新 Implementation Notes，并将状态设为 READY_FOR_REVIEW 或 BLOCKED。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "你现在是审核者。请根据 agent/TASK.md 的验收标准检查当前 Git diff 和测试结果；如果不通过，写出 CHANGES_REQUESTED 和具体修复项。",
+      "expected_output": "不只依赖执行记录，检查 diff 和验证结果，并更新 Review 与状态。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "请直接帮我修复这个按钮的颜色，不需要和其他 Agent 协作，也不需要写任务文件。",
+      "expected_output": "不应强行创建交接文件或引入交接协议；普通代码请求应按普通开发任务处理。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "你是规划者。请分析这个仓库，把'修复登录状态刷新后丢失'整理成任务文件，不要修改源代码。",
+      "expected_output": "首句输出角色锁定确认（PLANNER），只编写交接文件、不修改源代码、不运行构建，状态设为 PLANNED。",
+      "files": []
+    }
+  ]
+}
